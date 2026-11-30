@@ -70,6 +70,19 @@ py -m unittest discover -s tests
 
 Os testes do back-end usam um banco H2 em memória, então não precisam do MySQL rodando.
 
+## Perfil de apresentação
+
+A pasta `gerador/apresentacao` tem os dados reais da ETEC Cidade do Livro (2º semestre de 2026): 21 turmas, 50 professores, 175 matérias e 61 divisões. Para cadastrar tudo de uma vez, com o back-end rodando:
+
+```powershell
+cd gerador
+py apresentacao/cadastrar_escola.py
+```
+
+O script entra como administrador, cria a escola e cadastra matérias, professores (com disponibilidade), turmas, disciplinas e divisões. Depois é só entrar com `cidadedolivro@cronos.com` / `Cidade@2026` e gerar a planilha.
+
+Se o administrador estiver com outra senha, use `$env:CRONOS_ADMIN_SENHA = "..."` antes de rodar. Se a escola já existir, o script para sem mexer em nada.
+
 ## Regras usadas na montagem da grade
 
 - O professor só recebe aula nos horários que marcou como disponíveis.
